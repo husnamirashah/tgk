@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Greater Kedah Blueprint 2024 — Interactive Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #00542a;
+    --forest-dark: #003a1d;
+    --forest-light: #006b35;
+    --gold: #c08329;
+    --gold-light: #d4a054;
+    --gold-pale: #f5e8d0;
+    --white: #ffffff;
+    --cream: #faf7f2;
+    --ink: #1a1208;
+    --mist: rgba(0,84,42,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: var(--forest-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(192,131,41,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(0,107,53,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(192,131,41,0.04) 0, rgba(192,131,41,0.04) 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.12em;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-tagline {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--gold-light);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.4s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.6s infinite;
+  }
+
+  /* ── NAV ──────────────────────────────────────────── */
+  #nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--forest);
+    border-bottom: 2px solid var(--gold);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #nav::-webkit-scrollbar { display: none; }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    min-width: max-content;
+    padding: 0 1rem;
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    padding: 1rem 1.5rem 1rem 0.5rem;
+    border-right: 1px solid rgba(192,131,41,0.3);
+    margin-right: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .nav-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    padding: 1rem 1.1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover, .nav-btn.active { color: var(--gold); }
+  .nav-btn.active {
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: -2px;
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  .section {
+    display: none;
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s forwards;
+  }
+
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 3rem;
+    border-left: 4px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+
+  .section-chapter {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-intro {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.05rem;
+    color: #4a3520;
+    line-height: 1.8;
+    max-width: 750px;
+  }
+
+  /* ── CARDS ────────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid rgba(0,84,42,0.1);
+    border-top: 3px solid var(--gold);
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--forest));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,84,42,0.12); }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .card-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .card-body {
+    font-size: 0.9rem;
+    color: #5a4a35;
+    line-height: 1.7;
+  }
+
+  .card-targets {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(192,131,41,0.3);
+  }
+
+  .target-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  .target-val {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .target-desc { color: #6a5a45; }
+
+  /* ── VISION BOX ───────────────────────────────────── */
+  .vision-box {
+    background: linear-gradient(135deg, var(--forest-dark), var(--forest));
+    color: var(--white);
+    padding: 3rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vision-box::after {
+    content: '⬟';
+    position: absolute;
+    right: -1rem;
+    bottom: -2rem;
+    font-size: 10rem;
+    color: rgba(192,131,41,0.08);
+    pointer-events: none;
+  }
+
+  .vision-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .vision-box p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── PILLARS ──────────────────────────────────────── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(0,84,42,0.1);
+    border: 1px solid rgba(0,84,42,0.1);
+    margin: 2rem 0;
+  }
+
+  .pillar {
+    background: var(--white);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .pillar-num {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(0,84,42,0.08);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .pillar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar-body { font-size: 0.88rem; color: #5a4a35; line-height: 1.7; }
+
+  /* ── TIMELINE ─────────────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    margin: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--forest));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .tl-year {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--forest);
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-body { font-size: 0.88rem; color: #5a4a35; }
+
+  /* ── STAT BAND ────────────────────────────────────── */
+  .stat-band {
+    background: var(--forest);
+    padding: 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .stat-item {}
+
+  .stat-value {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ── PROJECT CARDS ────────────────────────────────── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .project-card {
+    border: 1px solid rgba(0,84,42,0.12);
+    background: var(--white);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(0,84,42,0.14); }
+
+  .project-card-header {
+    background: linear-gradient(135deg, var(--forest), var(--forest-light));
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .project-card-header::after {
+    content: attr(data-icon);
+    position: absolute;
+    right: 1rem;
+    bottom: -0.5rem;
+    font-size: 2.5rem;
+    opacity: 0.25;
+  }
+
+  .project-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .project-card-body { padding: 1.5rem; }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: #5a4a35;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .project-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .fact { display: flex; gap: 0.6rem; font-size: 0.8rem; }
+  .fact-key { color: var(--gold); font-weight: 600; min-width: 80px; }
+  .fact-val { color: #5a4a35; }
+
+  /* ── ACCORDION ────────────────────────────────────── */
+  .accordion { margin: 2rem 0; }
+
+  .acc-item {
+    border-bottom: 1px solid rgba(0,84,42,0.12);
+    margin-bottom: 0;
+  }
+
+  .acc-btn {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 1.25rem 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .acc-btn:hover { background: var(--mist); }
+
+  .acc-btn-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  .acc-chevron {
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .acc-item.open .acc-chevron { transform: rotate(180deg); }
+
+  .acc-panel {
+    display: none;
+    padding: 0 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: #5a4a35;
+    line-height: 1.8;
+    background: var(--mist);
+  }
+
+  .acc-item.open .acc-panel { display: block; }
+
+  /* ── QUOTE BOX ────────────────────────────────────── */
+  .quote-block {
+    border-left: 4px solid var(--gold);
+    padding: 1.5rem 2rem;
+    background: var(--gold-pale);
+    margin: 2rem 0;
+  }
+
+  .quote-block p {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--forest-dark);
+    line-height: 1.8;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-style: normal;
+    font-family: 'Source Sans 3', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* ── TAG LIST ─────────────────────────────────────── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    cursor: default;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .tag:hover { background: var(--forest); color: var(--white); }
+  .tag.gold { border-color: var(--gold); color: var(--gold); }
+  .tag.gold:hover { background: var(--gold); color: var(--white); }
+
+  /* ── GOVERNANCE TABLE ─────────────────────────────── */
+  .gov-box {
+    background: var(--white);
+    border: 1px solid rgba(0,84,42,0.1);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .gov-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .gov-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+
+  .gov-list { list-style: none; padding: 0; }
+  .gov-list li {
+    font-size: 0.88rem;
+    color: #5a4a35;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed rgba(0,84,42,0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .gov-list li::before { content: '◆'; font-size: 0.4rem; color: var(--gold); flex-shrink: 0; }
+
+  /* ── PROGRESS BAR ─────────────────────────────────── */
+  .progress-item { margin-bottom: 1.5rem; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--forest);
+    font-weight: 600;
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(0,84,42,0.1);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--forest), var(--gold));
+    animation: growBar 1.2s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* ── BRAND SECTION ────────────────────────────────── */
+  .brand-essence {
+    background: var(--forest-dark);
+    padding: 3rem;
+    color: var(--white);
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-essence::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(192,131,41,0.03) 0px,
+      rgba(192,131,41,0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+
+  .brand-essence h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.15em;
+  }
+
+  .brand-essence p {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 2;
+    color: rgba(255,255,255,0.8);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  @keyframes growBar {
+    to { transform: scaleX(1); }
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--forest-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 640px) {
+    .pillars { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .vision-box, .brand-essence { padding: 2rem 1.5rem; }
+    .section { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <p class="hero-badge">Kedah Sejahtera Nikmat Untuk Semua</p>
+  <h1 class="hero-title">The Greater<br><span>Kedah</span> Blueprint</h1>
+  <p class="hero-sub">2024 · Interactive Playbook</p>
+  <p class="hero-tagline">"A Prosperous Kedah for the Wellbeing of All"</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">RM576B</span>
+      <span class="hero-stat-label">Target GDP by 2050</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">84</span>
+      <span class="hero-stat-label">Pages Blueprint</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">6</span>
+      <span class="hero-stat-label">Core Thrusts</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">2050</span>
+      <span class="hero-stat-label">Vision Year</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── NAV ───────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">GK Blueprint</div>
+    <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-btn" onclick="showSection('story')">The Story</button>
+    <button class="nav-btn" onclick="showSection('vision')">Vision & Plan</button>
+    <button class="nav-btn" onclick="showSection('thrusts')">6 Thrusts</button>
+    <button class="nav-btn" onclick="showSection('projects')">Key Projects</button>
+    <button class="nav-btn" onclick="showSection('frontiers')">Next Frontier</button>
+    <button class="nav-btn" onclick="showSection('brand')">Brand</button>
+    <button class="nav-btn" onclick="showSection('governance')">Governance</button>
+  </div>
+</nav>
+
+<!-- ── MAIN CONTENT ───────────────────────────────── -->
+<main>
+
+  <!-- OVERVIEW -->
+  <div id="section-overview" class="section active">
+    <div class="section-header">
+      <p class="section-chapter">Introduction</p>
+      <h2 class="section-title">Greater Kedah at a Glance</h2>
+      <p class="section-intro">The Greater Kedah Blueprint 2024 is a comprehensive socio-economic development plan anchored in the Kedah Development Plan 2021–2035, charting the state's path to becoming a high-income state by 2050.</p>
+    </div>
+
+    <div class="stat-band">
+      <div class="stat-item">
+        <span class="stat-value">RM51.8B</span>
+        <span class="stat-label">State GDP 2023</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">RM30.98B</span>
+        <span class="stat-label">Foreign Investment Q1 2024</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">2.2M</span>
+        <span class="stat-label">Population</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">9,761</span>
+        <span class="stat-label">Jobs Created (2023)</span>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-num">01</span>
+        <h3 class="pillar-title">Vision</h3>
+        <p class="pillar-body">Prosperous and Liveable Kedah — a high-income state by 2050 grounded in the values of Tawadduk and Amanah.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02</span>
+        <h3 class="pillar-title">Mission</h3>
+        <p class="pillar-body">Transform Kedah's economic development through economic, social and environmental balance aligned with the socio-cultural ecosystem.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03</span>
+        <h3 class="pillar-title">Philosophy</h3>
+        <p class="pillar-body">Bangsa Kedah Bangsa Berjaya — the prosperity of the state becomes a blessing for its people through socio-economic mobility and wellbeing.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04</span>
+        <h3 class="pillar-title">Framework</h3>
+        <p class="pillar-body">Four focus areas: Progressive Economic Growth, Job Opportunities, Household Income, and Social Wellbeing — all by 2050.</p>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem;">
+      <p class="section-chapter">Key Sectors</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Industries Driving the Vision</h2>
+    </div>
+    <div class="tag-list">
+      <span class="tag">Manufacturing & E&E</span>
+      <span class="tag">Aerospace</span>
+      <span class="tag gold">Agribusiness</span>
+      <span class="tag">Logistics & Connectivity</span>
+      <span class="tag gold">Green Economy</span>
+      <span class="tag">Tourism</span>
+      <span class="tag">Digital Economy</span>
+      <span class="tag gold">Petrochemical</span>
+      <span class="tag">Education</span>
+      <span class="tag">Marine Economy</span>
+      <span class="tag gold">Sustainable Mining</span>
+      <span class="tag">Renewable Energy</span>
+    </div>
+  </div>
+
+  <!-- THE STORY -->
+  <div id="section-story" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 1</p>
+      <h2 class="section-title">The Greater Kedah Story</h2>
+      <p class="section-intro">From the ancient kingdom of Kedah Tua and Langkasuka (788 BCE – 1500 AD) to a modern economic powerhouse — Kedah is reclaiming its rightful role in the region.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>"The Greater Kedah Blueprint is a testament to our robust ambition intersecting with the element of Tawadduk and Amanah that calls upon the state leadership to integrate humility, accountability, and responsibility."</p>
+      <cite>— YAB Dato' Seri Haji Muhammad Sanusi bin Md Nor, Chief Minister of Kedah</cite>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-num">Investment Strength</p>
+        <h3 class="card-title">Record-Breaking Growth</h3>
+        <p class="card-body">Kedah became the highest receiver of foreign investment in the industrial sector in 2024, recording RM30.98 billion. Austria led with RM30 billion, followed by France, Japan, Singapore and others.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Economic Profile</p>
+        <h3 class="card-title">Diversified Economy</h3>
+        <p class="card-body">Services (56.2%), Manufacturing (29.2%), Agriculture (10.7%), Construction (3%), Mining & Quarrying (0.2%). GDP per capita reached RM26,353 in 2023.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Labour Market</p>
+        <h3 class="card-title">Human Capital Focus</h3>
+        <p class="card-body">2.9% unemployment rate — below national average of 3.4%. 65.3% labour participation. Average household income: RM4,815 (2022). Target: RM50,000 per month by 2050.</p>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Challenges</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Present Obstacles</h2>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">Limited Developmental Land & Agriculture</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Over 109,000 hectares of paddy land must be sustained for national food security. The state government loses approximately RM100 million annually due to underdeveloped agriculture land, with the NRW mitigation project ongoing to maintain water supply.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">Weak Internet Coverage and Connectivity</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Rural areas are severely underserved in 4G-LTE mobile connectivity compared to urban areas. Sparsely populated rural areas can only connect to 4G at 44% compared to 88% in urban areas. The target is 100% high-speed internet coverage by 2030.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">Natural Disasters & Climate Change</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Increased frequency and intensity of landspouts and floods due to climate change. A State Integrated Disaster Command Centre is targeted for 2030 with public education and preparedness programmes underway.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">Tourism Concentration in Langkawi</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Mainland Kedah struggles to attract tourists beyond Langkawi. The state is actively developing mangrove ecotourism, geotourism, and archaeotourism — leveraging Bujang Valley (the richest archaeological site in Malaysia) and other unique assets.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">Income Disparity & Poverty</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Kedah has one of the lowest average incomes and highest incidences of poverty in Malaysia. With an 80%+ Bumiputera population, the state is committed to high-value job creation and poverty eradication, targeting 0% hardcore poverty.</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Why We Can Succeed</p>
+      <h2 class="section-title" style="font-size:1.5rem;">5 Pillars of Confidence</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-num">Pillar 1</p>
+        <h3 class="card-title">Infrastructure Investment</h3>
+        <p class="card-body">Consistently investing in improved infrastructure, utilities, public-private partnerships, and training of homegrown talent for higher-level industries.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar 2</p>
+        <h3 class="card-title">Business-Friendly Policies</h3>
+        <p class="card-body">The E10 (Kedah Express Construction Permit) initiative has attracted high-value international investors and expedited business establishment in the state.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar 3</p>
+        <h3 class="card-title">Federal–State Synergy</h3>
+        <p class="card-body">Strong partnerships with MIDA, NCIA, and federal agencies for identifying growth areas, attracting partners, and promoting key projects.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar 4</p>
+        <h3 class="card-title">Strategic Border Location</h3>
+        <p class="card-body">Kedah's location as a border state with Thailand and key position in Northern Malaysia enables leveraging logistics connectivity and expanding talent pools regionally.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar 5</p>
+        <h3 class="card-title">Stable Government Mandate</h3>
+        <p class="card-body">A stable state government with strong mandate ensuring consistency and accountability in planning and execution of the Greater Kedah 2050 plan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISION -->
+  <div id="section-vision" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 2</p>
+      <h2 class="section-title">Vision & Execution Plan</h2>
+      <p class="section-intro">The Greater Kedah 2050 framework outlines a clear path from the current development plan (2021–2035) through to a prosperous, high-income state by 2050.</p>
+    </div>
+
+    <div class="vision-box">
+      <h3>The Greater Kedah 2050 Framework</h3>
+      <p><strong style="color:var(--gold-light)">Vision:</strong> Prosperous and Liveable Kedah<br>
+      <strong style="color:var(--gold-light)">Mission:</strong> Transform Kedah's economic development balancing economic, social and environmental factors to become a high-income state through growth aligned with the social, cultural and religious ecosystem by 2050.</p>
+    </div>
+
+    <div class="section-header" style="margin-top:2.5rem">
+      <p class="section-chapter">Four Focus Areas</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Kedah as a High-Income State</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-num">Focus 01</p>
+        <h3 class="card-title">Progressive Economic Growth</h3>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">RM576B</span><span class="target-desc">State GDP by 2050</span></div>
+          <div class="target-item"><span class="target-val">8–10%</span><span class="target-desc">Year-on-year GDP growth rate</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-num">Focus 02</p>
+        <h3 class="card-title">Generating Job Opportunities</h3>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">RM36B</span><span class="target-desc">Total investment value per year</span></div>
+          <div class="target-item"><span class="target-val">100%</span><span class="target-desc">Labour participation for local graduates</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-num">Focus 03</p>
+        <h3 class="card-title">Increasing Household Income</h3>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">RM50K</span><span class="target-desc">Average household income per month</span></div>
+          <div class="target-item"><span class="target-val">0%</span><span class="target-desc">Hardcore poverty target</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-num">Focus 04</p>
+        <h3 class="card-title">Improvement of Social Wellbeing</h3>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">300K</span><span class="target-desc">Affordable housing units in 25 years</span></div>
+          <div class="target-item"><span class="target-val">75%</span><span class="target-desc">Reduction in income disparity</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Execution Timeline</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Phase-by-Phase Journey to 2050</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-year">2021</p>
+        <h4 class="tl-title">Phase 1 Begins — Kedah Development Plan 2021–2035</h4>
+        <p class="tl-body">Launch of the foundational phase "Kedah Sejahtera dan Berdaya Huni", running in tandem with the 12th and 13th Malaysia Plans.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-year">2024</p>
+        <h4 class="tl-title">Greater Kedah Blueprint Published</h4>
+        <p class="tl-body">The Blueprint is released — marking Kedah's highest-ever foreign investment year in industrial sector at RM30.98 billion in Q1 2024.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-year">2030</p>
+        <h4 class="tl-title">Mid-Term Milestones</h4>
+        <p class="tl-body">100% high-speed internet coverage, State Integrated Disaster Command Centre, and RM36 billion annual investment target milestones due.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-year">2035</p>
+        <h4 class="tl-title">Phase 1 Completion</h4>
+        <p class="tl-body">All state offices equipped with digital technologies. 5 main projects per district developed. Single-door access to state government achieved.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-year">2036–2050</p>
+        <h4 class="tl-title">Phase 2 — High-Income State Achievement</h4>
+        <p class="tl-body">Kedah Development Plan 2036–2050 in tandem with 15th–17th Malaysia Plans. Full realisation of Greater Kedah 2050 vision as a prosperous, liveable state.</p>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Core Objectives</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Six Guiding Objectives</h2>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">1 · Propel Economic Growth</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Propel economic growth through a comprehensive business and industrial ecosystem, attracting high-technology industries, aerospace, and digital economy investments while emboldening supporting infrastructure.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">2 · Solidify Infrastructure & Utilities</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Solidify services and development in infrastructure, utilities and necessities for the people of Kedah — including 350km of new road networks, 5,000 megawatts of energy capacity, and 95% treated water coverage.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">3 · Ingrain Cultural Values & Social Harmony</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Ingrain strong cultural values and social relationships in a multi-ethnic society, nurturing a "Safe & Healthy" environment and reducing income disparity by 75% between Kedahan households.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">4 · Ignite Human Capital Excellence</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Mould and develop holistic society through entrepreneurship development, integrated Islamic knowledge institutions, vocational training, and world-class sports infrastructure — training 1,000 entrepreneurs and 25,000 TVET graduates annually.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">5 · Nurture Administrative Excellence</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Nurture a culture of excellence among state government officials through digital transformation, local council capability frameworks, and ensuring 100% state offices are equipped with digital technologies by 2035.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">6 · Sustain Growth with Responsibility</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Sustain developmental growth with environmental sustainability — targeting 30% of total energy from renewable sources, 80% eco-friendly vehicles in Langkawi by 2035, and 0% non-compliance on sustainable practices by 2040.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THRUSTS -->
+  <div id="section-thrusts" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 3</p>
+      <h2 class="section-title">Core Thrust Initiatives</h2>
+      <p class="section-intro">Six interconnected thrusts form the operational backbone of the Greater Kedah vision, each with clear strategies, primary initiatives, and measurable targets.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🏭</div>
+        <p class="card-num">Thrust 1</p>
+        <h3 class="card-title">Economic Prosperity</h3>
+        <p class="card-body">Globally competitive investment zones, supportive economic infrastructure, strategic tourism development, hi-tech paddy farming, and integrated agriculture ecosystem.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">8–10%</span><span class="target-desc">Year-on-year GDP growth</span></div>
+          <div class="target-item"><span class="target-val">25M</span><span class="target-desc">Tourist arrivals by 2050</span></div>
+          <div class="target-item"><span class="target-val">45%</span><span class="target-desc">Paddy fields → paddy estates</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛣️</div>
+        <p class="card-num">Thrust 2</p>
+        <h3 class="card-title">Infrastructure & Utilities Excellence</h3>
+        <p class="card-body">Robust public transportation, strategic economic infrastructure development, and significant utilities development across energy, water, and digital connectivity.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">350 km</span><span class="target-desc">New road networks in 25 years</span></div>
+          <div class="target-item"><span class="target-val">5,000 MW</span><span class="target-desc">Energy capacity by 2050</span></div>
+          <div class="target-item"><span class="target-val">100%</span><span class="target-desc">High-speed internet by 2030</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏘️</div>
+        <p class="card-num">Thrust 3</p>
+        <h3 class="card-title">Social & Cultural Inclusion</h3>
+        <p class="card-body">Affordable housing, poverty elimination programmes, nurturing safe and healthy environment, and empowering programmes for vulnerable groups.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">300K</span><span class="target-desc">Affordable housing in 25 years</span></div>
+          <div class="target-item"><span class="target-val">75%</span><span class="target-desc">Reduction in income disparity</span></div>
+          <div class="target-item"><span class="target-val">0%</span><span class="target-desc">Hardcore poor population</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <p class="card-num">Thrust 4</p>
+        <h3 class="card-title">Human Resource & Talent Equity</h3>
+        <p class="card-body">Entrepreneurship development, integrated Islamic knowledge institutions, vocational and technical skills, and world-class sports infrastructure development.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">1,000</span><span class="target-desc">Entrepreneurs trained per year</span></div>
+          <div class="target-item"><span class="target-val">25,000</span><span class="target-desc">TVET graduates ready by 2050</span></div>
+          <div class="target-item"><span class="target-val">100</span><span class="target-desc">Athletes in intl. competitions by 2050</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <p class="card-num">Thrust 5</p>
+        <h3 class="card-title">Administrative Competency</h3>
+        <p class="card-body">Public officer development, local council strategic capability, district office strategic plans, state digitalization programmes, and reliable digital infrastructure.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">100%</span><span class="target-desc">Civil servants with tertiary education by 2050</span></div>
+          <div class="target-item"><span class="target-val">100%</span><span class="target-desc">State offices digitalized by 2035</span></div>
+          <div class="target-item"><span class="target-val">5</span><span class="target-desc">Major projects per district every 5 years</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <p class="card-num">Thrust 6</p>
+        <h3 class="card-title">Environmental Sustainability</h3>
+        <p class="card-body">Disaster mitigation infrastructure, low carbon economy initiatives, renewable energy development, and resilient policies for sustainable environmental development.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">0%</span><span class="target-desc">Non-compliance on sustainable practices by 2040</span></div>
+          <div class="target-item"><span class="target-val">80%</span><span class="target-desc">Eco-friendly vehicles in Langkawi by 2035</span></div>
+          <div class="target-item"><span class="target-val">30%</span><span class="target-desc">Energy from renewable sources</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Ecosystem Enablers</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Supporting the Thrusts</h2>
+    </div>
+    <div class="tag-list">
+      <span class="tag">Digital Economy Entrepreneurs</span>
+      <span class="tag gold">Enhanced Internet Connectivity</span>
+      <span class="tag">Educational Hub & Vocational Programs</span>
+      <span class="tag gold">Administrative Upgrade & Integrity</span>
+      <span class="tag">Diverse Energy Sources</span>
+      <span class="tag gold">Infrastructure & Connectivity</span>
+    </div>
+  </div>
+
+  <!-- HIGH-IMPACT PROJECTS -->
+  <div id="section-projects" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 4</p>
+      <h2 class="section-title">High-Impact Strategic Projects</h2>
+      <p class="section-intro">Flagship infrastructure and industrial projects that will transform Kedah's economic landscape and position the state as a leading destination for investment, manufacturing, and logistics.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-card-header" data-icon="🏗️">
+          <p class="project-tag">Industrial Zone</p>
+          <h3 class="project-name">Bukit Kayu Hitam Special Border Economic Zone (SBEZ)</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">11,000 acres near the Kedah-Thailand border on Asian Highway 2 (AH2) — Malaysia's only border town on the AHN. Consists of Delapan SBEZ and KSTP.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Area</span><span class="fact-val">~11,000 acres total</span></div>
+            <div class="fact"><span class="fact-key">Investment</span><span class="fact-val">RM88B cross-border trade/yr</span></div>
+            <div class="fact"><span class="fact-key">Jobs</span><span class="fact-val">88,000 by 2050</span></div>
+            <div class="fact"><span class="fact-key">Operator</span><span class="fact-val">Northern Gateway Sdn Bhd</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header" data-icon="⚡">
+          <p class="project-tag">Technology Park</p>
+          <h3 class="project-name">Kulim Hi-Tech Park (KHTP)</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">First and most successful high-tech park in Malaysia (est. 1996). Home to 57 MNCs including Intel, First Solar, Infineon, and OSRAM — the world's most advanced LED chip factory.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Area</span><span class="fact-val">4,400 → 12,220 acres</span></div>
+            <div class="fact"><span class="fact-key">Investment</span><span class="fact-val">RM147B+ attracted to date</span></div>
+            <div class="fact"><span class="fact-key">Jobs</span><span class="fact-val">28,000+ created</span></div>
+            <div class="fact"><span class="fact-key">Focus</span><span class="fact-val">Semiconductors, Aerospace, RE</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header" data-icon="✈️">
+          <p class="project-tag">Aerotropolis</p>
+          <h3 class="project-name">Kedah Aerotropolis (KXP + SLAM)</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">A game-changing 9,841-acre airport city in Sidam Kiri — combining Kulim International Airport (KXP) and Sidam Logistics & Advanced Manufacturing (SLAM) hub.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Area</span><span class="fact-val">9,841 acres total</span></div>
+            <div class="fact"><span class="fact-key">Investment</span><span class="fact-val">RM40–45B projected</span></div>
+            <div class="fact"><span class="fact-key">Jobs</span><span class="fact-val">24,000+ skilled jobs</span></div>
+            <div class="fact"><span class="fact-key">GDP Boost</span><span class="fact-val">+3% to Kedah GDP/yr</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header" data-icon="🌿">
+          <p class="project-tag">Agro-Industry</p>
+          <h3 class="project-name">Kedah Rubber City (KRC)</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">A 1,244-acre strategic catalyst for rubber industry rejuvenation in Padang Terap, linking the IMT-GT rubber corridor across Indonesia, Malaysia, and Thailand.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Location</span><span class="fact-val">Padang Terap</span></div>
+            <div class="fact"><span class="fact-key">Investment</span><span class="fact-val">RM10B+ potential</span></div>
+            <div class="fact"><span class="fact-key">Jobs</span><span class="fact-val">30,000 by 2050</span></div>
+            <div class="fact"><span class="fact-key">Clusters</span><span class="fact-val">7 (incl. biotech, auto rubber)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header" data-icon="🛣️">
+          <p class="project-tag">Infrastructure</p>
+          <h3 class="project-name">Northern Corridor Highway (NCH)</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">A 270.6km highway connecting Sungai Petani through KXP, Kulim Hi-Tech Park, to Batu Kawan — integrating Northern Malaysia's major development zones.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Length</span><span class="fact-val">270.6 km (2 phases)</span></div>
+            <div class="fact"><span class="fact-key">Phase 1A</span><span class="fact-val">Sg. Petani – Serdang (77 km)</span></div>
+            <div class="fact"><span class="fact-key">Phase 1B</span><span class="fact-val">Serdang – Batu Kawan (25.5 km)</span></div>
+            <div class="fact"><span class="fact-key">Phase 2</span><span class="fact-val">Serdang – Changkat Jering (37 km)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header" data-icon="🌊">
+          <p class="project-tag">Port & Logistics</p>
+          <h3 class="project-name">Sanglang Deep Sea Port & LNG Hub</h3>
+        </div>
+        <div class="project-card-body">
+          <p class="project-desc">A catalytic deep-sea port project and integrated LNG hub at Pulau Bunting, complementing Kedah Aerotropolis to create a world-class multi-modal logistics ecosystem.</p>
+          <div class="project-facts">
+            <div class="fact"><span class="fact-key">Type</span><span class="fact-val">Deep Sea Port + LNG Hub</span></div>
+            <div class="fact"><span class="fact-key">Location</span><span class="fact-val">Sanglang, Kedah</span></div>
+            <div class="fact"><span class="fact-key">Link</span><span class="fact-val">Complements KXP Aerotropolis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Investment Performance</p>
+      <h2 class="section-title" style="font-size:1.5rem;">GDP & Jobs Progress Targets</h2>
+    </div>
+
+    <div style="background:var(--white);padding:2rem;border:1px solid rgba(0,84,42,0.1);">
+      <div class="progress-item">
+        <div class="progress-label"><span>Manufacturing Sector (GDP Share)</span><span>29.2%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:29.2%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Services Sector (GDP Share)</span><span>56.2%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:56.2%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Agriculture Sector (GDP Share)</span><span>10.7%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:10.7%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Labour Participation Rate</span><span>65.3%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:65.3%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Foreign Investment Target Achievement</span><span>~86%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:86%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT FRONTIER -->
+  <div id="section-frontiers" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 5</p>
+      <h2 class="section-title">Our Next Frontier</h2>
+      <p class="section-intro">Beyond the core thrusts, Kedah is pioneering new frontiers in food security, marine economy, rare earth elements, renewable energy, and Islamic education excellence.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🌾</div>
+        <p class="card-num">Frontier 1</p>
+        <h3 class="card-title">Food Security & Agribusiness</h3>
+        <p class="card-body">Building food resilience through 4 sub-sectors: Paddy & Rice, Fruits & Vegetables, Poultry & Livestock, and Fish Farming & Aquaculture. The EMM 2.0 model modernises paddy farming with technology and sustainable principles.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">5</span><span class="target-desc">Paddy harvests every 2 years (target)</span></div>
+          <div class="target-item"><span class="target-val">18K</span><span class="target-desc">Farmers benefiting from SPAJ water scheme</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🐟</div>
+        <p class="card-num">Frontier 2</p>
+        <h3 class="card-title">Marine Economy</h3>
+        <p class="card-body">Reinvigorating deep-sea fishing in Zone C2/C3 (12–30 nautical miles and beyond), strengthening aquaculture at 5 AIZ zones, and developing the Pantai Merdeka aquaculture hub.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">600+</span><span class="target-desc">Active Zone C2 vessels nationally</span></div>
+          <div class="target-item"><span class="target-val">RM24B</span><span class="target-desc">National fisheries GDP target by 2030</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💎</div>
+        <p class="card-num">Frontier 3</p>
+        <h3 class="card-title">Rare Earth Elements (REE)</h3>
+        <p class="card-body">Malaysia holds metallic minerals worth RM1.03 trillion. Kedah is the 2nd state to engage in REE mining (after Perak), with 239,325 acres of identified potential across Baling, Kulim, Sik, and Padang Terap.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">250K MT</span><span class="target-desc">Estimated REE extraction (Sik pilot)</span></div>
+          <div class="target-item"><span class="target-val">15%</span><span class="target-desc">State royalty rate on REE mining</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">☀️</div>
+        <p class="card-num">Frontier 4</p>
+        <h3 class="card-title">Renewable Energy</h3>
+        <p class="card-body">12 solar farm projects producing ~240 MW. Kester (Kedah State Energy Resources) leads initiatives across solar, biomass, biogas, and hydroelectric power. 4 solar farms with 100–150 MW planned by 2026.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">30%</span><span class="target-desc">Total energy from renewables by 2050</span></div>
+          <div class="target-item"><span class="target-val">240 MW</span><span class="target-desc">Current solar capacity</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🕌</div>
+        <p class="card-num">Frontier 5</p>
+        <h3 class="card-title">The 'Córdoba of Kedah' Concept</h3>
+        <p class="card-body">Positioning Kedah as the centre of excellence for Islamic civilisation — integrating EQ skills and Islamic revelation knowledge across all educational institutions, from kindergartens to universities.</p>
+        <div class="card-targets">
+          <div class="target-item"><span class="target-val">60+</span><span class="target-desc">Higher learning institutions in Kedah</span></div>
+          <div class="target-item"><span class="target-val">3</span><span class="target-desc">Nations in North Nusantara Ed. Triangle</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Agro Strategy</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Six Strategic Agro Objectives</h2>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO1 · Strengthening Agrofood Economy</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Increasing production of raw materials from local sources, developing sustainable business models for land management, encouraging public-private participation, and empowering farming production through new farmers markets.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO2 · Farming Infrastructure Readiness</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Integrated maintenance of key water areas, upgrade of networking roads for agriculture, and underground/surface water extraction at high-potential agrifood production areas.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO3 · Conducive Business Ecosystem</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Rakyat-based agriculture income programmes, improving export access for local producers, adopting technology and innovation, and intensifying targeted investment promotions for upstream and downstream activities.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO4 · Efficient High-Value Supply Chain</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Streamlining standardised agrifood products for international export, expanding domestic markets for locally produced agri-food, and creating world-class branding for Kedah's agrifood products in domestic and international markets.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO5 · Developing Agro Talents</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Identifying industry players as mentors to agriculture community, strengthening support services for technology adaptation, creating data centres for agro industry players, and increasing youth exposure to agriculture activities.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="acc-btn-text">SO6 · Environmental Sustainability in Agrofood</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="acc-panel">Encouraging bio-source provider companies and renewable energy investments, promoting recycling of agro-food scraps (waste to wealth), and maintaining marine parks conservation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND -->
+  <div id="section-brand" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 6</p>
+      <h2 class="section-title">The Greater Kedah Brand</h2>
+      <p class="section-intro">Malaysia's first Place Brand — a strategic identity to position and capitalise on Kedah's image in the international market through tourism, FDI, talent attraction, and exports.</p>
+    </div>
+
+    <div class="brand-essence">
+      <h3>Brand Essence — Tanah Sentosa</h3>
+      <p>
+        The Greater Kedah — Tanah Sentosa<br>
+        Di sini terbentang masa depan yang sejahtera.<br>
+        Negeri tanah datar penuh sejarah, negeri tenteram dan aman.<br>
+        Negeri kecil, potensinya besar.<br><br>
+        <em>Here lies a future of prosperity.<br>
+        A flat land full of history, a peaceful and tranquil state.<br>
+        A small state, yet with great potential.</em>
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <p class="card-num">Pillar</p>
+        <h3 class="card-title">Agriculture</h3>
+        <p class="card-body">Kedah's heritage as Malaysia's Ricebowl — paddy fields, organic farming, and agribusiness innovation rooted in centuries of agricultural mastery.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar</p>
+        <h3 class="card-title">High-End Industries</h3>
+        <p class="card-body">World-class semiconductor, aerospace, and renewable energy manufacturing — Kulim Hi-Tech Park as Asia's premier technology destination.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar</p>
+        <h3 class="card-title">Investment</h3>
+        <p class="card-body">A welcoming, progressive environment for both foreign and domestic investors, with streamlined policies, E10 permits, and strategic industrial zones.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar</p>
+        <h3 class="card-title">Social Enterprise</h3>
+        <p class="card-body">Community-driven growth with strong social safety nets, entrepreneurship ecosystems, and a commitment to inclusive prosperity for all Kedahans.</p>
+      </div>
+      <div class="card">
+        <p class="card-num">Pillar</p>
+        <h3 class="card-title">Tourism</h3>
+        <p class="card-body">From UNESCO-endorsed Bujang Valley (oldest structure in Southeast Asia) to Langkawi's eco and geotourism — positioning Kedah as a world-class destination.</p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:2rem">
+      <p>"To return Kedah to its glory requires a shift in mindset at all levels and the Greater Kedah Blueprint is a key step in our journey towards achieving this vision. Kedah will no longer just be known as the Ricebowl of Malaysia but as a symbolic Ricebowl of Prosperity and Wellbeing for the whole of Malaysia."</p>
+      <cite>— YAB Dato' Seri Haji Muhammad Sanusi bin Md Nor, Chief Minister of Kedah</cite>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div id="section-governance" class="section">
+    <div class="section-header">
+      <p class="section-chapter">Chapter 7</p>
+      <h2 class="section-title">Accountability & Governance</h2>
+      <p class="section-intro">A structured stewardship framework ensures the Greater Kedah Blueprint is implemented with transparency, accountability, and measurable impact at every level of government.</p>
+    </div>
+
+    <div class="gov-box">
+      <p class="gov-role">Steering Committee — Chairman</p>
+      <h3 class="gov-name">The Most Honourable Chief Minister of Kedah</h3>
+      <ul class="gov-list">
+        <li>Secretary: Chairman of Industry & Investment, Higher Education & Science, Technology & Innovation Committee</li>
+        <li>The Honourable State Secretary</li>
+        <li>All Honourable EXCO Members</li>
+        <li>The Honourable Legal Advisor</li>
+        <li>The Honourable State Finance Officer</li>
+        <li>CEO of Kedah State Development Corporation (PKNK)</li>
+      </ul>
+    </div>
+
+    <div class="gov-box">
+      <p class="gov-role">Implementation Committee</p>
+      <h3 class="gov-name">Deputy State Secretary (Management) — Deputy Chairman</h3>
+      <ul class="gov-list">
+        <li>Deputy State Secretary (Development)</li>
+        <li>Director, Kedah State Planning Division (BPEN Kedah)</li>
+        <li>Administration, Business & Economics Specialists (×2)</li>
+        <li>Head of Secretariat: Research Officer 51/53</li>
+        <li>5× Research Officers (Grade 41/43)</li>
+      </ul>
+    </div>
+
+    <div class="section-header" style="margin-top:3rem">
+      <p class="section-chapter">Way Forward</p>
+      <h2 class="section-title" style="font-size:1.5rem;">Four Pillars of Implementation</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📢</div>
+        <p class="card-num">Action 1</p>
+        <h3 class="card-title">Kedah 2050 Promotional Tour</h3>
+        <p class="card-body">Awareness and outreach sessions on Kedah 2050 conducted at all state agencies, departments, and district offices across Kedah — ensuring full alignment from ground level upward.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <p class="card-num">Action 2</p>
+        <h3 class="card-title">District Development Plan Preparation</h3>
+        <p class="card-body">Each district office in Kedah will prepare a complete District Development Plan for the next 25 years, in line with the Greater Kedah 2050 vision and targets.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <p class="card-num">Action 3</p>
+        <h3 class="card-title">Kedah 2050 Implementation</h3>
+        <p class="card-body">The execution phase of Kedah 2035 began in 2021 and will continue until completion in 2050 — with regular reviews aligned to each Malaysia Plan cycle.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <p class="card-num">Action 4</p>
+        <h3 class="card-title">Kedah 2050 Monitoring</h3>
+        <p class="card-body">The Kedah 2050 Secretariat under Kedah State Economic Planning Division (BPEN) was created to supervise, track, and report on implementation progress of the entire plan.</p>
+      </div>
+    </div>
+
+    <div class="vision-box" style="margin-top:2rem">
+      <h3>The Greater Commitment</h3>
+      <p>The Greater Kedah Blueprint serves as the basis for the state's socio-economic plans and executional strategies until 2050. It is hoped to also serve as the pillar for creating another plan for the next half-century post-2050 — ensuring that Kedah's story of prosperity is written not just for today, but for all generations to come.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>The Greater Kedah Blueprint 2024 · <span>Interactive Playbook</span> · Kedah Sejahtera Nikmat Untuk Semua</p>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+    event.target.classList.add('active');
+    // re-trigger progress bar animations
+    document.querySelectorAll('.progress-fill').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    window.scrollTo({ top: document.getElementById('nav').offsetTop, behavior: 'smooth' });
+  }
+
+  function toggleAcc(btn) {
+    const item = btn.closest('.acc-item');
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
